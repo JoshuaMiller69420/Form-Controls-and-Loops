@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <p id="num"></p>
+    <p id="height"></p>
+    <p id="width"></p>
+    <img width="200" src="image (2).png" alt="">
+    <div>
+        <ul>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+        </ul>
+    </div>
+
+    <script>
+        const img = document.querySelector("img");
+        console.log(img.width, img,height)
+        const winWidth = document.getElementById("width");
+        const winHeight = document.getElementById("height");
+        const num = document.getElementById("num");
+        winWidth.innerText = window.innerWidth;
+        winHeight.innerText = window.innerHeight;
+        window.addEventListener("resize", function(){
+            winWidth.innerText = window.innerWidth;
+            winHeight.innerText = window.innerHeight;
+
+        })
+
+        //for(let i = 0; i < 1000; i++){
+        //    num.innerText = i
+        //}
+        let count = 0;
+        let interval = setInterval(()=>{
+            num.innerText = count;
+            count++;
+        }, 1000) // count interval = 1 second/ 1000 miliseconds
+
+        const lis = document.querySelectorAll("li");
+        //ways to update full collectiom 
+        //standard for loop
+        for(let i=0; i<lis.length; i++){
+            lis[i].style.color = "red";
+        }
+        //while loop:
+        let j = 0;
+        while(j < lis.length){
+            lis[j].style.fontsize = "2em"
+            j++;
+        }
+
+        //for of loop
+        for(elem of lis){ //selects lis items and makes their background yellow
+            elem.style.backgroundColor = "yellow"
+        }
+    </script>
+</body>
+</html>
